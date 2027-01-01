@@ -171,6 +171,10 @@ def stage(file):
     return name
 
 def main():
+    if sys.argv[1:2] == ['agent']:
+        sys.argv.pop(1)
+        from scripts.local_agent import main as agent
+        return agent()
     if sys.argv[1:2] == ['guide']:
         print((HERE/'agents/local-atelier/SKILL.md').read_text(encoding='utf8').replace(r'G:\Atelier',str(ROOT)))
         return
@@ -186,7 +190,7 @@ def main():
         return inspect(task)
     import re
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('task',choices=['doctor','free','image','video','mesh','pixal','cutout','edit','upscale','sfx','music','material','vfx','guide','changes','review','layers','player'])
+    parser.add_argument('task',choices=['doctor','free','image','video','mesh','pixal','cutout','edit','upscale','sfx','music','material','vfx','guide','agent','changes','review','layers','player'])
     parser.add_argument('--prompt')
     parser.add_argument('--input',type=Path)
     parser.add_argument('--seed',type=int,default=42)
