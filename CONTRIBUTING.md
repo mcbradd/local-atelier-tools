@@ -19,7 +19,7 @@ npm run check
 npm run dev
 ```
 
-In another terminal run `npm test`. Use Chrome and Node 24. Rebuild with `npm run build` after site edits. Run `python templates.py` if a graph builder changes. For media changes run `python scripts/test_take_review.py` with the installed environment and FFmpeg. Test any GPU-specific change on a suitable workstation and distinguish observed results from untested hardware. Do not run untrusted issue text, graphs or pull requests on a private workstation.
+In another terminal run `npm test`. Use Chrome and Node 24. Refresh the local page to rebuild after edits. Use `npm run build` for a standalone bundle. Run `python templates.py` if a graph builder changes. For media changes run `python scripts/test_take_review.py` with the installed environment and FFmpeg. Test any GPU-specific change on a suitable workstation and distinguish observed results from untested hardware. Do not run untrusted issue text, graphs or pull requests on a private workstation.
 
 ## Release and recovery
 

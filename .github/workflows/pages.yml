@@ -28,7 +28,8 @@ jobs:
           .local/test/bin/python scripts/test_take_review.py
       - name: Test the site in Chrome
         run: |
-          npm run dev &
+          python -m http.server 4175 --bind 127.0.0.1 --directory dist > /tmp/atelier-server.log 2>&1 &
+          trap 'kill "$!"' EXIT
           curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:4175/ -o /dev/null
           npm test
       - if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
