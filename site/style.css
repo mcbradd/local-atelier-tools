@@ -18,14 +18,12 @@ header{border-bottom:1px solid var(--line)}
 nav{gap:clamp(20px,3vw,55px);margin-left:auto;margin-right:4vw}
 nav,.github,.heading a,.links,.queue{font-size:15px}
 .github{gap:8px}
-.hero{border-bottom:1px solid var(--line);background:linear-gradient(90deg,#f6f8ff 20%,transparent 82%),linear-gradient(#3151bb0b 1px,transparent 1px),linear-gradient(90deg,#3151bb0b 1px,transparent 1px),#eff3ff;background-size:auto,28px 28px,28px 28px,auto}
-.lead{display:grid;grid-template-columns:52% 48%;align-items:center;padding:clamp(30px,3vw,50px) 0}
+.hero{padding:clamp(30px,3vw,50px) 16px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,#f6f8ff 20%,transparent 82%),linear-gradient(#3151bb0b 1px,transparent 1px),linear-gradient(90deg,#3151bb0b 1px,transparent 1px),#eff3ff;background-size:auto,28px 28px,28px 28px,auto}
+.lead{width:min(87vw,1216px);display:grid;grid-template-columns:52% 48%;align-items:center}
 .stack{width:100%;height:auto;display:block}
-.eyebrow,code,pre,kbd,.category,.queue strong,footer a,.filters span{font:400 13px/1.6 Mono,monospace}
-.eyebrow,.category,.queue strong{text-transform:uppercase;letter-spacing:1.35px;color:var(--blue)}
-.eyebrow{display:flex;align-items:center;gap:10px}
-i{display:inline-block;width:9px;height:9px;background:var(--blue)}
-h1{font-size:clamp(52px,7.25vw,103px);letter-spacing:-.062em;line-height:1.1;margin:16px 0 20px -.05em}
+code,pre,kbd,.category,.queue strong,footer a,.filters span{font:400 13px/1.6 Mono,monospace}
+.category,.queue strong{text-transform:uppercase;letter-spacing:1.35px;color:var(--blue)}
+h1{font-size:clamp(52px,7.25vw,103px);letter-spacing:-.062em;line-height:1.1;margin:0 0 20px -.05em}
 .lead p{font-size:clamp(18px,1.51vw,22px);line-height:1.52;letter-spacing:-.025em;max-width:43ch;color:#39455f}
 .actions{margin-top:32px;gap:14px}
 .actions a{min-height:51px;border-radius:7px;gap:15px;justify-content:center;padding:0 22px}
@@ -89,8 +87,9 @@ nav{gap:17px;margin-right:22px}
 .brand img{width:28px;height:30px}
 nav{order:3;margin:0;width:100%;justify-content:space-between}
 nav a{padding:5px 0}
-.lead{display:block;padding:36px 0 8px}
-h1{font-size:min(14.7vw,84px);margin:12px 0}
+.hero{padding:36px 16px 16px}
+.lead{display:block;width:min(90vw,100%)}
+h1{font-size:min(14.7vw,84px);margin:0 0 12px}
 .lead p{font-size:17px}
 .actions{margin-top:23px;gap:9px}
 .actions a{font-size:15px;gap:8px;min-height:47px;flex:1;padding:0 4px}
