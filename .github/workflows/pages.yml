@@ -1,0 +1,60 @@
+name: Check and publish
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: npm ci
+      - run: npm run check
+      - name: Test CLI on synthetic inputs
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          python -m venv .local/test
+          grep -E '^(av|numpy|pillow)==' scripts/requirements-win.txt | .local/test/bin/pip install -r /dev/stdin
+          .local/test/bin/python scripts/test_take_review.py
+      - name: Test the site in Chrome
+        run: |
+          npm run dev &
+          curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:4175/ -o /dev/null
+          npm test
+      - if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf
+        with:
+          path: dist
+  publish:
+    needs: checks
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
+  verify:
+    needs: publish
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: npm ci && npm run build
+      - run: python scripts/verify_live.py
+      - run: npm test -- https://mcbradd.github.io/local-atelier-tools/

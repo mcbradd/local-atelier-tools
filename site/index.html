@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Local Atelier — Workstation toolkit</title>
+<meta name="description" content="Local tools for ComfyUI, media review and agent workflows. Browse commands, install the CLI or join development.">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to toolkit</a>
+<header><div class="wrap bar">
+<a class="brand" href="./"><img width="34" height="36" src="mark.svg" alt="">Local Atelier</a>
+<nav aria-label="Main"><a href="#tools">Commands</a><a href="#setup">Setup</a><a href="#team">Contribute</a></nav>
+<a class="github" href="@repo"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1C5.9 1 1 6 1 12c0 4.9 3.2 9 7.5 10.5.6.1.8-.2.8-.5v-2c-3.1.7-3.8-1.3-3.8-1.3-.5-1.3-1.2-1.6-1.2-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.7 2.6 1.2 3.2.9.1-.7.4-1.2.7-1.4-2.5-.3-5.1-1.3-5.1-5.5 0-1.2.4-2.2 1.1-3-.1-.3-.5-1.4.1-3 0 0 .9-.3 3.1 1.1a11 11 0 0 1 5.6 0c2.2-1.4 3.1-1.1 3.1-1.1.6 1.6.2 2.7.1 3 .7.8 1.1 1.8 1.1 3 0 4.2-2.6 5.2-5.1 5.5.5.4.8 1.1.8 2.2V22c0 .3.2.6.8.5C19.8 21 23 16.9 23 12 23 6 18.1 1 12 1Z"/></svg>GitHub <span aria-hidden="true">↗</span></a>
+</div></header>
+<main id="main">
+<div class="hero"><div class="wrap lead">
+<div><div class="eyebrow"><i></i> Local workstation toolkit</div>
+<h1>Local Atelier</h1>
+<p>Generate media, compare revisions and test playback on your own machine. One command line for artists, developers and AI agents.</p>
+<div class="actions"><a class="primary" href="#setup">Get started <span aria-hidden="true">↓</span></a><a class="secondary" href="agent.md"><b aria-hidden="true">&gt;_</b> Agent guide</a></div>
+</div>
+<img class="stack" src="stack.svg" width="570" height="440" alt="Exploded diagram of the command line, workflow and local compute layers">
+</div></div>
+<section class="wrap" id="tools">
+<div class="heading"><h2>Command library</h2>
+<label><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" placeholder="Search commands" aria-label="Search commands"><kbd>/</kbd></label></div>
+<div class="filters" aria-label="Filter commands" role="group">@filters</div>
+<div id="list">@commands</div>
+<p id="empty" hidden>No matching commands. <button>Reset search</button></p>
+</section>
+<section class="wrap" id="setup">
+<div class="heading"><h2>Set up locally</h2><a href="@repo#installation">Installation notes ↗</a></div>
+<div class="split"><div>
+<h3>Try the CLI</h3><p>Start with Git and Python 3.10+. The guide and graph comparison work offline without model weights or a GPU.</p></div>
+@quick</div>
+<div class="split"><div><h3>Install the workstation</h3>
+<p>Use PowerShell 7 on Windows with uv, FFmpeg and a CUDA 13 compatible NVIDIA setup. Review the <a href="@repo/blob/main/scripts/models.json">24 model files</a> before downloading 118.5 GB. Add <code>-SkipModels</code> to install only the environment.</p></div>
+@full</div>
+</section>
+<section class="wrap" id="team">
+<div class="heading"><h2>Contribute</h2><a href="@repo/blob/main/CONTRIBUTING.md">Team guide ↗</a></div>
+<div class="split"><div><h3>Pick up a task</h3>
+<p>Humans and agents share one issue queue. Choose an unassigned task, agree on file ownership and hand off a tested pull request.</p>
+<div class="links"><a href="@repo/issues/new?template=task.yml">Propose work ↗</a><a href="@repo/pulls">Review changes ↗</a></div></div>
+<div><div class="queue"><strong>Open work</strong><a href="@repo/issues">All issues ↗</a></div>
+<div id="issues" aria-live="polite"><a href="@repo/issues?q=is%3Aopen+is%3Aissue+label%3Aready">Browse ready tasks on GitHub ↗</a></div></div></div>
+</section>
+</main>
+<footer><div class="wrap"><strong>Local Atelier</strong><a href="@repo/actions">Builds ↗</a><a href="@repo/commit/@sha">Revision @short</a><a href="#main">Top ↑</a></div></footer>
+</body></html>

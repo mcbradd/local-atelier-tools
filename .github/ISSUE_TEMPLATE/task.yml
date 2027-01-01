@@ -1,0 +1,30 @@
+name: Tooling task
+description: Propose one testable improvement or report a defect
+title: "[Tools] "
+body:
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Outcome
+      description: What should a user be able to do? Include sanitized reproduction steps for a bug.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Ownership and dependencies
+      description: Name the files, boundaries, related issues and any shared resources.
+    validations:
+      required: true
+  - type: textarea
+    id: proof
+    attributes:
+      label: Acceptance check
+      description: Give a command and expected result. Use synthetic inputs only.
+    validations:
+      required: true
+  - type: textarea
+    id: handoff
+    attributes:
+      label: Handoff
+      description: Branch, human or agent role, blockers and next action. Keep credentials and private logs out.

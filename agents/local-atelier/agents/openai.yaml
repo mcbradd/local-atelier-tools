@@ -1,0 +1,4 @@
+interface:
+  display_name: "Local Atelier"
+  short_description: "Create local media and test revisions, playback and touch"
+  default_prompt: "Use $local-atelier to choose a local workflow and verify the resulting media or player for this project."
