@@ -6,7 +6,7 @@
     "build": "python scripts/build.py",
     "dev": "python scripts/dev.py",
     "test": "node scripts/test-site.mjs",
-    "check": "python -m unittest scripts.test_idle_release scripts.test_tools scripts.test_team && npm run build"
+    "check": "python -m unittest scripts.test_idle_release scripts.test_tools scripts.test_team scripts.test_local_agent && npm run build"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",

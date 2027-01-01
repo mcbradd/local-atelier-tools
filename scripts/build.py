@@ -25,6 +25,7 @@ commands={
     'System':[
         ('doctor','Check the GPU, model files, ComfyUI nodes and FFmpeg.',''),
         ('guide','Read the local agent instructions and usage examples.',''),
+        ('agent','Ask a pinned local model for a code proposal or visual review.','--help'),
         ('free','Unload models when the queue is idle.','')],
     'Generate':[
         ('image','Generate a still image from text.','--prompt "YOUR PROMPT" --width 1024 --height 1024'),
