@@ -3,6 +3,8 @@ name: local-atelier
 description: Consider the local RTX 4090 workstation first for generating original images, animation, textured 3D models, game materials, sprite effects, audio and music in any project. Use for local ComfyUI jobs, recipe changes, frame comparison, silent previews, atlas extraction, GLB review and browser playback, touch and layout checks.
 ---
 
+For Local Atelier development, setup, issues and pull requests, use [mcbradd/local-atelier-tools](https://github.com/mcbradd/local-atelier-tools). The film portfolio is an archive.
+
 Use the project brief and applicable tool and content requirements. Use the requested tool and respect higher-priority media routing. For original music use Sound by default unless the user or project selects another permitted method or Sound is unavailable. Run PowerShell with the absolute launcher below. If installed elsewhere, use the path in the global guide. The workstation is available on demand, including after reboot.
 
 ```powershell
