@@ -4,6 +4,12 @@
 
 Local Atelier is a workstation CLI for artists, developers and agents. Run ComfyUI jobs, compare graph revisions, inspect media and exercise browser controls. This repository distributes tooling, neutral API templates and tests. Projects keep their own inputs, prompts, weights, results and releases.
 
+## Moving from the film repository
+
+[mcbradd/local-atelier-tools](https://github.com/mcbradd/local-atelier-tools) is the official development home for Local Atelier. Open issues and pull requests here. The [film archive](https://mcbradd.github.io/local-atelier/) retains the original productions, edit kits and project-specific graphs. The CLI and shared scripts match the [source snapshot](https://github.com/mcbradd/local-atelier/tree/6a82f48). This checkout supplies neutral templates for new work.
+
+Keep any local edits in the old checkout safe. Clone this repository separately and port only relevant tooling changes on a branch. For an existing installation, run `npm ci` here and follow the registration instructions below with the same installation and library paths. Check `atelier.cmd guide` and `atelier.cmd doctor` from outside the checkout. Keep the registered clone in place.
+
 ## Try without a GPU
 
 Use Python 3.10+ and Git. These commands do not start a server.
