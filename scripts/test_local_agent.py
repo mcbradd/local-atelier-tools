@@ -237,6 +237,21 @@ class LocalAgentTests(unittest.TestCase):
         self.assertEqual(record["proposal"], "const a = 1")
         self.assertNotIn("private", json.dumps(record))
 
+    def test_refuses_other_worktrees_and_network_paths(self):
+        project = self.root / "another"
+        project.mkdir()
+        (project / ".git").write_text("gitdir: fixture")
+        self.out = project / "subdirectory" / "run"
+        self.invoke(status=2)
+        self.assertFalse(self.out.exists())
+        self.out = self.root / "private"
+        # No actual network paths should reach resolution or an input file check.
+        with patch.object(Path, "resolve", side_effect=AssertionError):
+            with self.assertRaises(ValueError):
+                local_agent.local_path(Path("//server.invalid/share/file"))
+        self.invoke("--source", "//server.invalid/share/file", status=2)
+        self.check_paths(0)
+
     def test_refuses_checkout_and_existing_directories(self):
         self.out = Path(atelier.__file__).parent / "scripts" / self.root.name
         self.invoke(status=2)
