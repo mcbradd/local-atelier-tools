@@ -40,6 +40,7 @@ commands={
         ('sfx','Synthesize an isolated sound effect.','--prompt "YOUR EFFECT" --seconds 5'),
         ('music','Generate an original instrumental track.','--prompt "YOUR DESCRIPTION" --seconds 45')],
     'Review':[
+        ('principles','Check water, contact, lighting, effects and detail against scene limits.','contract.json evidence.json'),
         ('changes','Compare API graphs without printing prompt values.','--baseline before.json --input after.json --only seed'),
         ('review','Compare aligned takes and check for audible samples.','--baseline before.mp4 --input after.mp4 --require-audio --out proof'),
         ('layers','Extract RGBA texture layers from a sprite sheet.','--input sheet.png --grid 8 8 --out layers'),

@@ -178,6 +178,10 @@ def main():
     if sys.argv[1:2] == ['guide']:
         print((HERE/'agents/local-atelier/SKILL.md').read_text(encoding='utf8').replace(r'G:\Atelier',str(ROOT)))
         return
+    if sys.argv[1:2] == ['principles']:
+        sys.argv.pop(1)
+        from scripts.principles import main as validate
+        return validate()
     if sys.argv[1:2] == ['changes']:
         sys.argv.pop(1)
         from scripts.recipe_changes import main as compare
@@ -190,7 +194,7 @@ def main():
         return inspect(task)
     import re
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('task',choices=['doctor','free','image','video','mesh','pixal','cutout','edit','upscale','sfx','music','material','vfx','guide','agent','changes','review','layers','player'])
+    parser.add_argument('task',choices=['doctor','free','image','video','mesh','pixal','cutout','edit','upscale','sfx','music','material','vfx','guide','agent','changes','review','layers','player','principles'])
     parser.add_argument('--prompt')
     parser.add_argument('--input',type=Path)
     parser.add_argument('--seed',type=int,default=42)
