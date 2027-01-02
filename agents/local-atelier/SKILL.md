@@ -36,6 +36,7 @@ Use the smallest test that exposes the reported defect. The following checks run
 
 ```powershell
 & $studio guide
+& $studio principles .\contract.json .\evidence.json
 & $studio changes --baseline .\selected.json --input .\variant.json --only seed filename_prefix
 & $studio review --input .\take.mp4 --baseline .\previous.mp4 --frames 23 24 25 --require-audio --preview --out .\proof-01
 & $studio layers --input .\sheet.png --grid 8 8 --out .\layers-01
@@ -48,6 +49,54 @@ Use the smallest test that exposes the reported defect. The following checks run
 - **Site regressions.** Player needs Chrome and the checkout's Node dependencies (npm ci). Use an authorized test page and unique CSS selectors. Optional probes check initial heading bounds, muted HTML video frame progress and mid-seek within 250 ms, and a horizontal native continuous range with a real sequence of emulated touch events. Read report.json and the three viewport screenshots. Serve video with byte ranges. For a stalled seek inspect seekable and the HTTP response. Test cancellation and leaving the track separately. For canvas controls, custom audio and phone playback use media-regression and project tests. Verify explicit mute across reloads, gesture unlock, pause, background return, replay and actual device output. Emulation cannot certify a phone.
 - **Geometry and materials.** Keep the master editable. Check GLB digest and counts before relying on old documentation. Compare the same exposure in clay, wireframe, effects and final at the reference angle and the lowest allowed angle. Track contact through neighboring exposures and a backward seek. Inspect bent joints under consistent lighting before smoothing. Test one independent revision and reopen the source. Use graphics-fit and vfx-field-guide where installed. If the companion DCC checkout exists, run python dcc.py inspect ASSET.glb or python dcc.py brief character-revision from its root.
 - **Choosing a method.** Use procedural material or vfx for repeatable variations, video for a fixed view, and editable geometry or simulation for free cameras. A baked sprite cannot supply missing parallax. Keep unpublished comparisons local.
+
+## Five scene principles
+
+Before editing, record the shot's intent and choose measurable limits with units. Compare the original and revision at matching exposure, frame, seed, viewport and camera. Inspect the intended angle and an oblique view. Follow the event through adjacent frames and seek back to the same pose. For a fixed film use an alternate authoring view when available and inspect the delivered cut separately.
+
+- **Water.** Track the source, displacement, reflected light and persistent wetness. Sample at contact, during recovery and away from the disturbance. Reject a wake detached from its source or a wet edge that jumps on seek.
+- **Contact.** Identify the supports and grasp surfaces. Observe weight transfer, planted feet and finger pressure through hold and release. Measure gap, penetration and slip in the support frame. Reject sliding during a hold or intersections at either angle.
+- **Lighting.** Identify the key, fill and practical lights. Inspect shadow direction, contact, atmospheric falloff and highlight clipping against the subject. Reject a lost silhouette, detached shadow or exposure change that hides the event.
+- **Effects.** Trace the cause through impact, emitted particles, smoke, light and any lasting mark. Compare onset frames, positions and decay. Reject an effect that leads its trigger, drifts off the emitter or changes after a backward seek.
+- **Detail.** Use seeded variation in shape, grain and wear. Keep shared deposits continuous across seams. Check repeat spacing, attached parts and silhouette at two scales. Reject visible tiling, floating joints and detail that flickers with camera movement.
+
+For each scene provide all five keys. A principle without a relevant subject takes a specific reason. Every scene needs at least one applicable principle. Use a unique scene ID and unique metric names within each principle. Letters, digits, hyphens and underscores are accepted. Supply finite numeric values with an inclusive minimum, maximum or both. Save the measured values for the applicable principles only.
+
+Example contract.json
+
+```json
+{
+  "version": 1,
+  "scenes": [{
+    "id": "dock",
+    "principles": {
+      "water": {"intent": "Keep the first ripple close to the hull", "checks": [{"metric": "gap_mm", "min": 0, "max": 8}]},
+      "contact": {"reason": "The shot contains no characters"},
+      "lighting": {"intent": "Preserve the hull highlight", "checks": [{"metric": "clipped_percent", "max": 1}]},
+      "effects": {"intent": "Start spray on impact", "checks": [{"metric": "delay_frames", "min": 0, "max": 1}]},
+      "detail": {"intent": "Keep adjacent timber profiles distinct", "checks": [{"metric": "width_range_mm", "min": 4}]}
+    }
+  }]
+}
+```
+
+Example evidence.json
+
+```json
+{
+  "version": 1,
+  "scenes": {
+    "dock": {
+      "water": {"gap_mm": 5},
+      "lighting": {"clipped_percent": 0.4},
+      "effects": {"delay_frames": 1},
+      "detail": {"width_range_mm": 7}
+    }
+  }
+}
+```
+
+Use `atelier.cmd principles contract.json evidence.json` or `python scripts/principles.py contract.json evidence.json`. The command checks supplied measurements and prints scene, check and exemption counts. A missing field, unexpected measurement or failed limit exits nonzero. Keep the captures and measurement method with the project and review the rendered result before accepting it.
 
 ## Local coding and image review
 

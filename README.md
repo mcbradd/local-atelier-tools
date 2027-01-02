@@ -23,6 +23,10 @@ python atelier.py changes --baseline workflows/image.json --input workflows/imag
 
 The last command prints an empty list for identical graphs. Change a seed in a temporary copy and compare again with `--only seed`. An unexpected field produces a nonzero exit code without printing its value.
 
+## Scene review
+
+Use `python atelier.py principles contract.json evidence.json` with the files from your project. The command works offline with the Python standard library. Choose limits before testing a revision. Measure the candidate against the same camera, time and light as the baseline. See the [agent guide](agents/local-atelier/SKILL.md#five-scene-principles) for the production checks and sample files.
+
 ## Installation
 
 The full workstation targets Windows, PowerShell 7, Git, uv, FFmpeg with libx264, and an NVIDIA driver compatible with CUDA 13. The reference GPU is a 24 GB RTX 4090. Other devices need separate testing. Use a fresh directory outside your checkout. The [manifest](scripts/models.json) pins 24 files totaling 118.5 GB before reuse. Allow additional space for Python, caches and outputs. Review upstream model terms before downloading.
@@ -44,6 +48,7 @@ Add `-SkipModels` to set up the Python environment alone. Repeat the two environ
 | music, sfx | Generate original audio from a description. |
 | material, vfx | Produce maps or a particle simulation locally. |
 | changes, review, layers | Compare graphs, inspect clips or extract RGBA arrays. |
+| principles | Validate five scene principles against measured limits. |
 | player | Run Chrome checks with Node 24 and `npm ci`. |
 | guide, doctor, free | Read usage, check the workstation or unload an idle GPU. |
 
